@@ -37,6 +37,9 @@ the PC and a plastic pry tool. See the [list](docs/en/guide.md#2-what-you-need).
 > 1.0.07), in daily use. Readers with another internal version should work, because `2b-uboot-test` checks
 > the U-Boot settings before changing anything, but they have not been tested. The menus of the own plugins
 > (inicio, musica, navegador) are in Spanish. Use at your own risk.
+>
+> **Testers wanted:** if you try it on your reader, please tell us in
+> [Discussions](../../discussions) whether it worked or not, and your internal firmware version.
 
 ## What is in this repository
 

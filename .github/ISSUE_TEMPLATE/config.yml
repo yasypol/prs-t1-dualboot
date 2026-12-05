@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions and test reports / Preguntas e informes de prueba
+    url: https://github.com/yasypol/prs-t1-dualboot/discussions
+    about: Tried it on your reader? Tell us, whether it worked or not. / ¿Lo has probado? Cuéntalo, funcione o no.
+  - name: Troubleshooting (guide, section 12)
+    url: https://github.com/yasypol/prs-t1-dualboot/blob/main/docs/en/guide.md#12-troubleshooting
+    about: Common problems and their fixes.
+  - name: Problemas y soluciones (guía, apartado 12)
+    url: https://github.com/yasypol/prs-t1-dualboot/blob/main/docs/es/guia.md#12-problemas-y-soluciones
+    about: Problemas habituales y cómo resolverlos.

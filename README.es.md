@@ -38,6 +38,9 @@ un lector de tarjetas para el PC y una púa de plástico. Ver la [lista](docs/es
 > de jpa), en uso diario. Con otra versión interna debería funcionar, porque `2b-uboot-test` comprueba los
 > ajustes de U-Boot antes de cambiar nada, pero no se ha probado. Los menús de los plugins propios
 > (inicio, musica y navegador) están en español. Úsalo bajo tu responsabilidad.
+>
+> **Se buscan probadores:** si lo pruebas en tu lector, cuéntalo en [Discussions](../../discussions),
+> funcione o no, indicando tu versión de firmware interno.
 
 ## Qué hay en el repositorio
 
