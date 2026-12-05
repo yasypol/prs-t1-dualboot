@@ -32,7 +32,9 @@ guardan un registro.
 Hace falta un adaptador USB-serie de 3,3 V (unos pocos euros), una resistencia de 2,2 kΩ, una microSD de 8 a 32 GB,
 un lector de tarjetas para el PC y una púa de plástico. Ver la [lista](docs/es/guia.md#2-material).
 
-> **Estado:** probado en un PRS-T1 (firmware interno 1.0.05), en uso diario. Los menús de los plugins propios
+> **Estado:** probado en un PRS-T1 con firmware **1.0.05** en la memoria interna (la tarjeta lleva la 1.0.07
+> de jpa), en uso diario. Con otra versión interna debería funcionar, porque `2b-uboot-test` comprueba los
+> ajustes de U-Boot antes de cambiar nada, pero no se ha probado. Los menús de los plugins propios
 > (inicio, musica y navegador) están en español. Úsalo bajo tu responsabilidad.
 
 ## Qué hay en el repositorio

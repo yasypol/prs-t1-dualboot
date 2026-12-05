@@ -31,7 +31,9 @@ keep a log.
 You need a 3.3 V USB-serial adapter (a few euros), a 2.2 kΩ resistor, a microSD of 8–32 GB, a card reader for
 the PC and a plastic pry tool. See the [list](docs/en/guide.md#2-what-you-need).
 
-> **Status:** tested on one PRS-T1 (internal firmware 1.0.05), in daily use. The menus of the own plugins
+> **Status:** tested on one PRS-T1 with firmware **1.0.05** in its internal memory (the card runs jpa's
+> 1.0.07), in daily use. Readers with another internal version should work, because `2b-uboot-test` checks
+> the U-Boot settings before changing anything, but they have not been tested. The menus of the own plugins
 > (inicio, musica, navegador) are in Spanish. Use at your own risk.
 
 ## What is in this repository

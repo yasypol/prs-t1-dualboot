@@ -49,8 +49,9 @@ la microSD y, si no hay tarjeta o no se puede leer, arranca la memoria interna c
 - Conectar mal el adaptador (por ejemplo, a 5 V) puede dañar la placa. Usa **3,3 V** y la resistencia.
 - Una escritura cortada a medias en el paso 5 (por ejemplo, si se agota la batería) podría dejar el lector sin
   arrancar hasta repetir el paso 5 por la UART. Por eso: **batería cargada** antes de empezar.
-- Este procedimiento se ha probado en **un** PRS-T1 (sistema interno 1.0.05). Las comprobaciones del script
-  deberían detectar un lector distinto y pararse sin escribir nada, pero no se ha probado en más aparatos.
+- Este procedimiento se ha probado en **un** PRS-T1 con firmware 1.0.05 en la memoria interna (la tarjeta lleva la 1.0.07
+  de jpa). La versión interna importa porque el paso 5 cambia el U-Boot de la memoria interna. Las
+  comprobaciones del script deberían detectar un lector distinto y pararse sin escribir nada, pero no se ha probado en más aparatos.
 
 Lo haces bajo tu responsabilidad (ver la licencia GPL v3: sin garantía).
 
@@ -363,7 +364,7 @@ puede borrar el lector. Para volver a lo original, usa `2z-uboot-undo.cmd` o, si
 
 - Los plugins propios (inicio, musica y navegador) tienen los menús **solo en español**. KOReader y el menú de
   arranque sí salen en el idioma elegido.
-- Probado en un solo PRS-T1, con sistema interno 1.0.05. El paso 5 se para sin escribir nada si los ajustes
+- Probado en un solo PRS-T1, con firmware 1.0.05 en la memoria interna (la tarjeta lleva la 1.0.07 de jpa). El paso 5 se para sin escribir nada si los ajustes
   de tu lector no tienen la forma esperada.
 - KOReader funciona dentro del sistema de la tarjeta (no lo sustituye). Por eso, al salir de KOReader hay que
   reiniciar para volver al Sony Reader.

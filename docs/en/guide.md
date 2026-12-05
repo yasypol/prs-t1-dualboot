@@ -51,8 +51,9 @@ there is no card, or it cannot be read, U-Boot starts the internal memory as alw
 - Wiring the adapter wrongly (for example at 5 V) can damage the board. Use **3.3 V** and the resistor.
 - If the write in step 5 is cut half-way (for example, by a flat battery), the reader may not start until you
   repeat step 5 over the UART. So **charge the battery** first.
-- This has been tested on **one** PRS-T1 (internal system 1.0.05). The script's checks should notice a
-  different reader and stop without writing anything, but no other device has been tried.
+- This has been tested on **one** PRS-T1 with firmware 1.0.05 in its internal memory (the card runs jpa's
+  1.0.07). The internal version matters because step 5 changes the U-Boot of the internal memory. The script's
+  checks should notice a different reader and stop without writing anything, but no other device has been tried.
 
 You do this at your own risk (see the GPL v3 licence: no warranty).
 
@@ -372,7 +373,7 @@ erase the reader. To go back to the original, use `2z-uboot-undo.cmd`, or simply
 
 - The own plugins (inicio, musica and navegador) have **Spanish-only** menus. KOReader and the boot menu use the
   language you chose.
-- Tested on one PRS-T1 with internal system 1.0.05. Step 5 stops without writing anything if your reader's
+- Tested on one PRS-T1 with firmware 1.0.05 in its internal memory (the card runs jpa's 1.0.07). Step 5 stops without writing anything if your reader's
   settings do not have the expected form.
 - KOReader runs inside the card's system; it does not replace it. That is why you restart the reader to go from
   KOReader back to the Sony Reader.
