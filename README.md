@@ -17,6 +17,8 @@ keep a log.
 
 ## 👉 [Start here: the complete step-by-step guide](docs/en/guide.md)
 
+> Using an AI assistant (Claude Code, Codex, Copilot...)? Point it to [AGENTS.md](AGENTS.md) first.
+
 ## How it works, in short
 
 | Step | Script | What it does |

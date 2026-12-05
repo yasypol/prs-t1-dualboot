@@ -18,6 +18,8 @@ guardan un registro.
 
 ## 👉 [Empieza aquí: la guía completa paso a paso](docs/es/guia.md)
 
+> ¿Usas un asistente de IA (Claude Code, Codex, Copilot...)? Pídele que lea primero [AGENTS.md](AGENTS.md).
+
 ## Cómo funciona, en resumen
 
 | Paso | Script | Qué hace |
