@@ -348,6 +348,7 @@ apuntan en `.skipped.txt`. **Si hay bloques saltados, cambia de tarjeta pronto.*
 | Al elegir **‹** vuelve al Sony Reader | falta `prstux.img` o está dañada | Lanza `3-install.cmd` otra vez. |
 | Calibre no encuentra el lector por Wi-Fi | cable USB enchufado, o Calibre bloqueado por el cortafuegos | Desenchufa el USB y permite Calibre en el cortafuegos de Windows. |
 | Pantalla fantasma o con mal contraste | falta la Waveform en la tarjeta (pasa si la grabas otra vez desde la imagen de jpa) | Repite el paso 5a, que la copia. Una copia de seguridad (`backup-sd`) ya la incluye: restaurar una copia no necesita abrir el lector. |
+| ShelfSync deja de enviar a Goodreads (las lecturas se quedan en cola) aunque antes funcionaba | Goodreads, a veces, pide una comprobación anti-robots (AWS WAF) y la cookie copiada deja de valer en unas horas | Copia otra vez la cookie del navegador en ShelfSync. Para no tener que hacerlo a mano: un renovador automático, como el oficial [goodreads-cookie-refresher](https://github.com/Lyfts/goodreads-cookie-refresher) (Docker, necesita un PC o NAS con memoria de sobra), en ShelfSync → Goodreads → "Cookie Auto-Refresh URL". |
 
 **Nunca** entres en el modo de recuperación de la memoria interna (HOME + MENU al encender) para "arreglar" algo:
 puede borrar el lector. Para volver a lo original, usa `2z-uboot-undo.cmd` o, simplemente, saca la tarjeta.

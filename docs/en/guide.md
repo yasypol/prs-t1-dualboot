@@ -357,6 +357,7 @@ Skipped blocks are saved as zeros and listed in `.skipped.txt`. **If any block w
 | Choosing **‹** goes back to the Sony Reader | `prstux.img` is missing or damaged | Run `3-install.cmd` again. |
 | Calibre does not find the reader over Wi-Fi | the USB cable is plugged in, or a firewall blocks Calibre | Unplug USB and allow Calibre in the Windows firewall. |
 | Ghosting or bad contrast | the card has no Waveform. This happens if you write it again from the jpa image. | Repeat step 5a, which copies it. A backup made with `backup-sd` already contains it, so restoring a backup needs no opening. |
+| ShelfSync stops sending to Goodreads (your reading stays queued) although it worked before | Goodreads sometimes asks for an anti-bot check (AWS WAF), and the copied cookie stops working within hours | Copy the cookie from your browser into ShelfSync again. To avoid doing it by hand: an automatic refresher, such as the official [goodreads-cookie-refresher](https://github.com/Lyfts/goodreads-cookie-refresher) (Docker, needs a PC or NAS with plenty of memory), set in ShelfSync → Goodreads → "Cookie Auto-Refresh URL". |
 
 **Never** enter the recovery mode of the internal memory (HOME + MENU at power-on) to "fix" something: it can
 erase the reader. To go back to the original, use `2z-uboot-undo.cmd`, or simply take the card out.
