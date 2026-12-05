@@ -1,0 +1,14 @@
+--- a/koreader/frontend/pluginloader.lua
++++ b/koreader/frontend/pluginloader.lua
+@@ -175,6 +175,11 @@
+     local plugins_disabled = G_reader_settings:readSetting("plugins_disabled", {})
+     local discovered = {}
+     local lookup_path_list = { DEFAULT_PLUGIN_PATH }
++    -- PRS-T1: plugins del usuario en la FAT de la SD (koreader-extra/plugins)
++    local t1_extra = "/mnt/onboard/koreader-extra/plugins"
++    if lfs.attributes(t1_extra, "mode") == "directory" then
++        table.insert(lookup_path_list, t1_extra)
++    end
+     local extra_paths = G_reader_settings:readSetting("extra_plugin_paths")
+     if extra_paths then
+         if type(extra_paths) == "string" then

@@ -1,0 +1,12 @@
+--- a/koreader/plugins/calibre.koplugin/metadata.lua
++++ b/koreader/plugins/calibre.koplugin/metadata.lua
+@@ -24,7 +24,8 @@
+     "author_sort",
+     "tags",
+     "series",
+-    "series_index"
++    "series_index",
++    "rating",   -- PRS-T1 2026-12-05: valoración (0-10) para la colección de 5 estrellas del plugin "inicio"
+ }
+ 
+ -- The search metadata cache requires an even smaller subset

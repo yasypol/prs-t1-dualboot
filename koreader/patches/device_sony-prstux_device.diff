@@ -1,0 +1,107 @@
+--- a/koreader/frontend/device/sony-prstux/device.lua
++++ b/koreader/frontend/device/sony-prstux/device.lua
+@@ -61,11 +61,13 @@
+ 
+     self.input:open("/dev/input/event0") -- Keys
+     self.input:open("/dev/input/event1") -- touchscreen
+-    self.input:open("/dev/input/event2") -- power button
++    self.input:open(self.power_event or "/dev/input/event2") -- power button (T1: event4)
+     self.input:open("fake_events") -- usb plug-in/out and charging/not-charging
+     self.input:registerEventAdjustHook(adjustTouchEvt)
+ 
+-    local rotation_mode = self.screen.DEVICE_ROTATED_COUNTER_CLOCKWISE
++    local rotation_mode = self.native_upright and self.screen.DEVICE_ROTATED_UPRIGHT
++        or self.screen.DEVICE_ROTATED_COUNTER_CLOCKWISE
++    if self.no_a2 then self.screen.waveform_a2 = self.screen.waveform_fast end
+     self.screen.native_rotation_mode = rotation_mode
+     self.screen.cur_rotation_mode = rotation_mode
+ 
+@@ -117,11 +119,11 @@
+ end
+ 
+ function SonyPRSTUX:powerOff()
+-    os.execute("sleep 1 && poweroff &")
++    os.execute("echo poweroff > /tmp/koreader-accion; sync")
+ end
+ 
+ function SonyPRSTUX:reboot()
+-    os.execute("sleep 1 && reboot &")
++    os.execute("echo reboot > /tmp/koreader-accion; sync")
+ end
+ 
+ function SonyPRSTUX:usbPlugIn()
+@@ -160,12 +162,12 @@
+ 
+     function NetworkMgr:obtainIP()
+         self:releaseIP()
+-        os.execute("dhclient wlan0")
++        os.execute("udhcpc -i wlan0 -s /etc/udhcpc.script -p /var/run/udhcpc.pid -t 8 -T 2 -A 3 -b")
+     end
+ 
+     function NetworkMgr:releaseIP()
+         logger.info("killing dhclient")
+-        os.execute("dhclient -x wlan0")
++        os.execute("[ -f /var/run/udhcpc.pid ] && kill $(cat /var/run/udhcpc.pid); ifconfig wlan0 0.0.0.0")
+     end
+ 
+     --[[
+@@ -183,7 +185,12 @@
+ end
+ 
+ function SonyPRSTUX:getDeviceModel()
+-    return ffi.string("PRS-T2")
++    -- T1: /etc/PRSTUX contiene el modelo ("PRS-T1"); vacío = PRS-T2 (comportamiento original)
++    local f = io.open("/etc/PRSTUX", "r")
++    local m = f and f:read("*l")
++    if f then f:close() end
++    if m and m:match("^PRS%-T1") then return "PRS-T1" end
++    return "PRS-T2"
+ end
+ 
+ function SonyPRSTUX:UIManagerReady(uimgr)
+@@ -243,11 +250,44 @@
+     display_dpi = 166,
+ }
+ 
++-- For Sony PRS-T1 (6", 800x600, sin luz; POWER en sub_cpu_pwrbutton = event4)
++local SonyPRSTUX_T1 = SonyPRSTUX:extend{
++    model = "Sony PRS-T1",
++    isTouchDevice = yes,
++    hasKeys = yes,
++    hasFrontlight = no,
++    display_dpi = 167,
++    power_event = "/dev/input/event4",
++    native_upright = true,
++    no_a2 = true,
++    home_dir = "/mnt/onboard/Sony_Reader/books",  -- carpeta de libros de Sony en la SD
++    battery_path = "/sys/class/power_supply/sub_cpu_battery/",
++}
++
+ logger.info("SoftwareVersion: ", SonyPRSTUX:getSoftwareVersion())
+ 
++-- T1: VBUS presente (cable USB o cargador). Con VBUS, POWER no emite tecla.
++SonyPRSTUX_T1.vbus_files = {
++    "/sys/class/power_supply/sub_cpu_usb/online",
++    "/sys/class/power_supply/sub_cpu_ac/online",
++}
++function SonyPRSTUX:isVbusPresent()
++    for _, fn in ipairs(self.vbus_files or {}) do
++        local f = io.open(fn, "r")
++        if f then
++            local v = f:read("*l")
++            f:close()
++            if v == "1" then return true end
++        end
++    end
++    return false
++end
++
+ local codename = SonyPRSTUX:getDeviceModel()
+ 
+-if codename == "PRS-T2" then
++if codename == "PRS-T1" then
++    return SonyPRSTUX_T1
++elseif codename == "PRS-T2" then
+     return SonyPRSTUX_T2
+ else
+     error("unrecognized Sony PRSTUX model " .. codename)

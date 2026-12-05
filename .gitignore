@@ -1,0 +1,12 @@
+# Generated or downloaded locally by the scripts (never commit them)
+downloads/
+backups/
+logs/
+tools/
+prstux/dl/
+prstux/out/
+src/menu/toolchain/
+staging/
+*.img
+*.bin.xz
+!windows/tests/*.bin

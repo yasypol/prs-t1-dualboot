@@ -1,0 +1,14 @@
+--- a/koreader/frontend/device/sony-prstux/powerd.lua
++++ b/koreader/frontend/device/sony-prstux/powerd.lua
+@@ -11,6 +11,11 @@
+ }
+ 
+ function SonyPRSTUX_PowerD:init()
++    local bp = self.device and self.device.battery_path
++    if bp then
++        self.capacity_file = bp .. "capacity"
++        self.status_file = bp .. "status"
++    end
+ end
+ 
+ function SonyPRSTUX_PowerD:frontlightIntensityHW()

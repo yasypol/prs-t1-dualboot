@@ -1,0 +1,2 @@
+# Keep every file byte for byte (scripts for the reader need LF, .cmd/.ps1 need CRLF, binaries must not change)
+* -text

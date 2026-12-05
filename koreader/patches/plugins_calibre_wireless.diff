@@ -1,0 +1,47 @@
+--- a/koreader/plugins/calibre.koplugin/wireless.lua
++++ b/koreader/plugins/calibre.koplugin/wireless.lua
+@@ -13,6 +13,7 @@
+ local InputDialog = require("ui/widget/inputdialog")
+ local InfoMessage = require("ui/widget/infomessage")
+ local NetworkMgr = require("ui/network/manager")
++local PluginShare = require("pluginshare")  -- T1 (2026-12-04): pausar la suspensión automática
+ local Trapper = require("ui/trapper")
+ local UIManager = require("ui/uimanager")
+ local WidgetContainer = require("ui/widget/container/widgetcontainer")
+@@ -296,7 +297,7 @@
+             CalibreMetadata:init(inbox_dir)
+             -- And wait for initial requests: GET_INITIALIZATION_INFO, followed by
+             -- GET_DEVICE_INFORMATION (or a specific DISPLAY_MESSAGE on password error).
+-            for _, timeout in ipairs{5, 1} do
++            for _, timeout in ipairs{15, 1} do -- T1: 15 s (era 5), Calibre tarda ~4-5 s; ver hallazgos.md
+                 ok = resume_in(timeout)
+                 if not ok then
+                     break
+@@ -334,6 +335,13 @@
+     Trapper:clear()
+ 
+     logger.info("calibre: connected")
++    -- T1 (2026-12-04, kb/ESTADO.md): AutoSuspend solo cuenta toques/teclas; durante una transferencia larga el lector se
++    -- dormía (y suspend.sh apaga la Wi-Fi). Mientras haya conexión con Calibre se pausa; se restaura en disconnect().
++    if self.t1_pausa_previa == nil then
++        self.t1_pausa_previa = PluginShare.pause_auto_suspend or false
++        PluginShare.pause_auto_suspend = true
++        logger.info("calibre: suspensión automática en pausa mientras dure la conexión")
++    end
+ 
+     -- Heartbeat monitoring…
+     while ok and not self.disconnected_by_server do
+@@ -376,6 +384,13 @@
+ 
+     CalibreMetadata:clean()
+ 
++    -- T1 (2026-12-04): restaurar la suspensión automática como estaba antes de conectar
++    if self.t1_pausa_previa ~= nil then
++        PluginShare.pause_auto_suspend = self.t1_pausa_previa
++        self.t1_pausa_previa = nil
++        logger.info("calibre: suspensión automática restaurada")
++    end
++
+     -- Assume the library content was modified, as such, invalidate our Search metadata cache.
+     CalibreSearch:invalidateCache()
+ end

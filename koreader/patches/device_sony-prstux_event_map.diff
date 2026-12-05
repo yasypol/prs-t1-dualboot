@@ -1,0 +1,12 @@
+--- a/koreader/frontend/device/sony-prstux/event_map.lua
++++ b/koreader/frontend/device/sony-prstux/event_map.lua
+@@ -1,7 +1,7 @@
+ return {
+     [102] = "Home",
+-    [105] = "Left",
+-    [106] = "Right",
++    [105] = "LPgBack",
++    [106] = "LPgFwd",
+     [357] = "Menu",
+     [158] = "Back",
+     [116] = "Power",

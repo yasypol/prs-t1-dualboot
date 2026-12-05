@@ -1,0 +1,14 @@
+--- a/koreader/plugins/autosuspend.koplugin/main.lua
++++ b/koreader/plugins/autosuspend.koplugin/main.lua
+@@ -63,6 +63,11 @@
+         is_charging = PowerD:isAuxCharging() and not PowerD:isAuxCharged()
+     else
+         is_charging = PowerD:isCharging() and not PowerD:isCharged()
++        -- PRS-T1: con VBUS el botón POWER no emite tecla => no suspender (no se podría despertar)
++        if not is_charging and Device.isVbusPresent and Device:isVbusPresent() then
++            logger.dbg("AutoSuspend: VBUS presente (PRS-T1), no se suspende")
++            is_charging = true
++        end
+     end
+     -- We *do* want to make sure we attempt to go into suspend/shutdown again while *fully* charged, though.
+     if PluginShare.pause_auto_suspend or is_charging then
