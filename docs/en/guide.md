@@ -55,7 +55,8 @@ there is no card, or it cannot be read, U-Boot starts the internal memory as alw
   1.0.07). The internal version matters because step 5 changes the U-Boot of the internal memory. The script's
   checks should notice a different reader and stop without writing anything, but no other device has been tried.
 
-You do this at your own risk (see the GPL v3 licence: no warranty).
+**You do this at your own risk.** There is no warranty that it works, and the author is not responsible for any damage
+or loss: see the [disclaimer](../../README.md#disclaimer) and the GPL v3 licence (no warranty).
 
 ## 2. What you need
 

@@ -36,10 +36,23 @@ the PC and a plastic pry tool. See the [list](docs/en/guide.md#2-what-you-need).
 > **Status:** tested on one PRS-T1 with firmware **1.0.05** in its internal memory (the card runs jpa's
 > 1.0.07), in daily use. Readers with another internal version should work, because `2b-uboot-test` checks
 > the U-Boot settings before changing anything, but they have not been tested. The menus of the own plugins
-> (inicio, musica, navegador) are in Spanish. Use at your own risk.
+> (inicio, musica, navegador) are in Spanish. Use at your own risk: see the [disclaimer](#disclaimer).
 >
 > **Testers wanted:** if you try it on your reader, please tell us in
 > [Discussions](../../discussions) whether it worked or not, and your internal firmware version.
+
+## Disclaimer
+
+This is a personal project, shared as is, in the hope that it is useful. **There is no warranty of any kind**: it is
+not guaranteed to work on your reader, and it may contain errors. Opening the reader, connecting to its UART and
+changing its U-Boot settings can **damage it or leave it unusable**, and the scripts erase whole microSD cards.
+
+**You are solely responsible for what you do with it.** The author accepts no liability for any damage or loss
+(to the reader, the PC, cards, books or any other data) arising from the use of this project, its scripts or its
+guides. Read the guide, check every step and make backups. If you are not comfortable with that, do not use it.
+
+This adds to the "no warranty" and "limitation of liability" sections (15 and 16) of the [GPL v3 licence](LICENSE).
+Third-party software (jpa's image, KOReader, ShelfSync, Debian) is covered by its own terms.
 
 ## What is in this repository
 

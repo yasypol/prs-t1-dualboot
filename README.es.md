@@ -37,10 +37,23 @@ un lector de tarjetas para el PC y una púa de plástico. Ver la [lista](docs/es
 > **Estado:** probado en un PRS-T1 con firmware **1.0.05** en la memoria interna (la tarjeta lleva la 1.0.07
 > de jpa), en uso diario. Con otra versión interna debería funcionar, porque `2b-uboot-test` comprueba los
 > ajustes de U-Boot antes de cambiar nada, pero no se ha probado. Los menús de los plugins propios
-> (inicio, musica y navegador) están en español. Úsalo bajo tu responsabilidad.
+> (inicio, musica y navegador) están en español. Úsalo bajo tu responsabilidad: ver el [aviso](#aviso-de-responsabilidad).
 >
 > **Se buscan probadores:** si lo pruebas en tu lector, cuéntalo en [Discussions](../../discussions),
 > funcione o no, indicando tu versión de firmware interno.
+
+## Aviso de responsabilidad
+
+Es un proyecto personal que se comparte tal cual, por si le sirve a alguien. **No hay ninguna garantía**: no se
+asegura que funcione en tu lector y puede tener errores. Abrir el lector, conectarse a su UART y cambiar los ajustes
+de U-Boot puede **estropearlo o dejarlo inservible**, y los scripts borran tarjetas microSD enteras.
+
+**Cada persona es la única responsable de lo que hace con él.** El autor no se hace responsable de ningún daño ni
+pérdida (del lector, del PC, de tarjetas, libros u otros datos) que se derive del uso de este proyecto, sus scripts
+o sus guías. Lee la guía, comprueba cada paso y haz copias. Si no te sientes seguro, no lo uses.
+
+Esto se suma a los apartados de "ausencia de garantía" y "limitación de responsabilidad" (15 y 16) de la
+[licencia GPL v3](LICENSE). El software de terceros (imagen de jpa, KOReader, ShelfSync, Debian) tiene sus propias condiciones.
 
 ## Qué hay en el repositorio
 

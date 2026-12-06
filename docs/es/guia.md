@@ -53,7 +53,8 @@ la microSD y, si no hay tarjeta o no se puede leer, arranca la memoria interna c
   de jpa). La versión interna importa porque el paso 5 cambia el U-Boot de la memoria interna. Las
   comprobaciones del script deberían detectar un lector distinto y pararse sin escribir nada, pero no se ha probado en más aparatos.
 
-Lo haces bajo tu responsabilidad (ver la licencia GPL v3: sin garantía).
+**Lo haces bajo tu responsabilidad.** No se garantiza que funcione y el autor no responde de ningún daño ni pérdida:
+ver el [aviso de responsabilidad](../../README.es.md#aviso-de-responsabilidad) y la licencia GPL v3 (sin garantía).
 
 ## 2. Material
 
