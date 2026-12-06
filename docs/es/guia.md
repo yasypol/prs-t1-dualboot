@@ -94,7 +94,7 @@ hace en la carpeta `logs\`. Si algo falla, ese archivo es lo que hay que mirar o
 ## 4. Paso 1: grabar la microSD
 
 La imagen es la de **jpa** (Petteri Aimonen): el sistema de Sony 1.0.07 preparado para arrancar desde la
-microSD, con root y ADB. El script la descarga de su web (o de la copia de archive.org), la descomprime y
+microSD, con root y ADB. El script la descarga de su web, la descomprime y
 comprueba su huella SHA-1. Esta imagen **no se incluye en este repositorio**: contiene el firmware de Sony.
 
 1. Mete la microSD en el lector de tarjetas del PC. **Si Windows pide formatearla: Cancelar** (pasará en todos
@@ -105,9 +105,12 @@ comprueba su huella SHA-1. Esta imagen **no se incluye en este repositorio**: co
 5. Escribe `YES` (en mayúsculas) para confirmar. **Se borra toda la tarjeta.**
 6. Al acabar, relee la tarjeta y compara. Tiene que salir `DONE AND VERIFIED`.
 
-Descarga manual, si el script no puede: https://jpa.kapsi.fi/stuff/other/sd_card_PRS-T1_1.0.07_adb_enabled.bin.xz
-(copia: https://web.archive.org/web/20220102185246/https://jpa.kapsi.fi/stuff/other/sd_card_PRS-T1_1.0.07_adb_enabled.bin.xz).
+Descarga manual, si el script no puede: https://jpa.kapsi.fi/stuff/other/sd_card_PRS-T1_1.0.07_adb_enabled.bin.xz.
 Ponla en la carpeta `downloads\` del proyecto y vuelve a lanzar el script.
+
+> **Guarda una copia de ese `.xz` (667 MB).** La web de jpa es su única fuente: no hay ninguna copia que funcione
+> (la captura de archive.org no se puede descargar). Sirve cualquier copia, porque el script comprueba el SHA-1 de
+> la imagen descomprimida (`536264be955c40379cf56b497327a1214a0c9dd0`).
 
 **Deja la tarjeta de momento en el PC**: se mete en el lector en el paso 4.
 

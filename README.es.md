@@ -53,6 +53,22 @@ un lector de tarjetas para el PC y una púa de plástico. Ver la [lista](docs/es
 | `src/menu/` | Fuente del menú de arranque: programa en C, generador de imágenes y compilación. El binario es reproducible. |
 | `docs/` | Guías (ES/EN) y fotos. |
 
+## Qué descarga el repositorio
+
+No hace falta nada más: los scripts descargan el resto de su fuente original y lo comprueban (enlaces revisados el 2026-12-06).
+
+| Qué | De dónde | Lo descarga | Se comprueba con |
+|---|---|---|---|
+| Imagen de la microSD de jpa (Sony 1.0.07 + ADB + root), 667 MB | jpa.kapsi.fi | `1-write-sd` | SHA-1 de la imagen descomprimida |
+| `prstux.img` (KOReader para el T1), 320 MiB | las [Releases](../../releases) de este proyecto | `3-install` | su `.sha256` |
+| ShelfSync 1.8.5 | github.com/Lyfts/ShelfSync | `3-install` | SHA-256 |
+| adb (Android platform-tools) | dl.google.com (última versión) | `3-install` | — (HTTPS de Google) |
+| KOReader v2026.07.1 para Kobo, paquetes de Debian 8 armhf | github.com/koreader, archive.debian.org | `prstux/build-prstux.sh` (solo si construyes `prstux.img`) | SHA-256 |
+| Toolchain armv7 musl de Bootlin | toolchains.bootlin.com | `src/menu/build-menu.sh` (solo si cambias el menú) | SHA-256 |
+
+> **La imagen de jpa tiene una sola fuente.** No hay ninguna copia que funcione (la captura de archive.org no se
+> puede descargar), y no puede ir en este repositorio porque contiene el firmware de Sony. **Guarda una copia del `.xz`.**
+
 ## Créditos y licencias
 
 Ver el apartado *Credits and licences* del [README en inglés](README.md#credits-and-licences). En resumen:

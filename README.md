@@ -52,6 +52,22 @@ the PC and a plastic pry tool. See the [list](docs/en/guide.md#2-what-you-need).
 | `src/menu/` | Source of the boot menu: C program, image generator and build script. The binary is reproducible. |
 | `docs/` | Guides (EN/ES) and photos. |
 
+## What this repository downloads
+
+Nothing else is needed: the scripts download the rest from its original source and check it (links checked 2026-12-06).
+
+| What | From | Downloaded by | Checked with |
+|---|---|---|---|
+| jpa's microSD image (Sony 1.0.07 + ADB + root), 667 MB | jpa.kapsi.fi | `1-write-sd` | SHA-1 of the unpacked image |
+| `prstux.img` (KOReader for the T1), 320 MiB | this project's [Releases](../../releases) | `3-install` | its `.sha256` |
+| ShelfSync 1.8.5 | github.com/Lyfts/ShelfSync | `3-install` | SHA-256 |
+| adb (Android platform-tools) | dl.google.com (latest version) | `3-install` | — (HTTPS from Google) |
+| KOReader v2026.07.1 for Kobo, Debian 8 armhf packages | github.com/koreader, archive.debian.org | `prstux/build-prstux.sh` (only if you build `prstux.img`) | SHA-256 |
+| Bootlin armv7 musl toolchain | toolchains.bootlin.com | `src/menu/build-menu.sh` (only if you change the menu) | SHA-256 |
+
+> **jpa's image has a single source.** There is no working mirror (the archive.org capture cannot be downloaded),
+> and it cannot be included here because it contains Sony's firmware. **Keep a copy of the `.xz` file.**
+
 ## Credits and licences
 
 - **jpa (Petteri Aimonen)**: the microSD image with ADB and root, and the UART pad photo. The image is downloaded

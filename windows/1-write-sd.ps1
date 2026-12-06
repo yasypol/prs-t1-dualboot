@@ -19,9 +19,9 @@ function L([string]$t, [string]$c = 'White') { $l = "{0:HH:mm:ss}  $t" -f (Get-D
 
 $JpaName = 'sd_card_PRS-T1_1.0.07_adb_enabled.bin'
 $JpaSha1 = '536264be955c40379cf56b497327a1214a0c9dd0'
+# jpa's site is the only source of this image: there is no working mirror (the archive.org copy cannot be downloaded).
 $JpaUrls = @(
-    "https://jpa.kapsi.fi/stuff/other/$JpaName.xz",
-    "https://web.archive.org/web/20220102185246/https://jpa.kapsi.fi/stuff/other/$JpaName.xz"
+    "https://jpa.kapsi.fi/stuff/other/$JpaName.xz"
 )
 
 function Get-JpaImage {
@@ -33,7 +33,7 @@ function Get-JpaImage {
             try { L "Downloading the jpa image (~1 GB): $u"; Invoke-WebRequest -UseBasicParsing -Uri $u -OutFile "$xz.part"; Move-Item "$xz.part" $xz; break }
             catch { L "  failed: $($_.Exception.Message)" 'Yellow'; Remove-Item "$xz.part" -ErrorAction SilentlyContinue }
         }
-        if (-not (Test-Path $xz)) { throw "Could not download the image. Download $JpaName.xz by hand (see docs) and put it in $Dl" }
+        if (-not (Test-Path $xz)) { throw "Could not download the image from jpa's site (the only source). If you have a copy of $JpaName.xz, put it in $Dl and run this again: its SHA-1 is checked anyway." }
     }
     $7z = @("$env:ProgramFiles\7-Zip\7z.exe", "${env:ProgramFiles(x86)}\7-Zip\7z.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
     if (-not $7z) { throw "7-Zip is needed to unpack the .xz file. Install it (https://www.7-zip.org or 'winget install 7zip.7zip') and run this again." }
