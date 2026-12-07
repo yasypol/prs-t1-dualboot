@@ -2,7 +2,7 @@
 # build-menu.sh - Compiles menu-arranque (static ARMv7 binary, musl) with the Bootlin toolchain.
 # Linux/WSL:  bash build-menu.sh      -> ../../device/data/local/prstux-menu/menu-arranque
 # The repository already includes the compiled binary; this is only needed if you change menu-arranque.c.
-# Reproducible: the included binary has SHA-256 f0033dd80933847121ec4a142127e3d2f5721fd211b489d75f76fb42f872bd26.
+# Reproducible: the included binary has SHA-256 2a7e4f1a6f94e60c45286754d0b3b3086c52f6decda2ed86078cd8e42aefbf18.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 TCV=armv7-eabihf--musl--stable-2024.05-1

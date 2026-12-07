@@ -8,7 +8,7 @@
  * Solo usa FBIOGET_*, MXCFB_SEND_UPDATE y MXCFB_WAIT_FOR_UPDATE_COMPLETE (nunca 0x37/0x3A/0x3B, ver hola-tinta.c).
  *
  * Uso: menu-arranque <imagen.gray> [segundos=6] [defecto=android|koreader] [fb=/dev/graphics/fb0] [teclas=/dev/input/event0]
- *      menu-arranque --blanco [fb]   (pantalla en blanco, GC16 completo)
+ *      menu-arranque --blanco [fb]   (pantalla limpia para apagar: negro, blanco, negro, blanco; GC16 completo)
  */
 #include <errno.h>
 #include <fcntl.h>
@@ -107,15 +107,20 @@ static void invierte(unsigned y0) {
 int main(int argc, char **argv) {
     if (argc < 2) { fprintf(stderr, "uso: %s imagen.gray|--blanco [segundos] [defecto] [fb] [teclas]\n", argv[0]); return ANDROID; }
     if (strcmp(argv[1], "--blanco") == 0) {
-        /* Deja la pantalla limpia (todo blanco, GC16 completo), p. ej. antes de apagar. Sirve en cualquier rotación. */
+        /* Deja la pantalla limpia antes de apagar. Sirve en cualquier rotación. Una sola pasada a blanco dejaba sombra de
+           la imagen anterior (logo de KOReader); probado el 2026-12-07 (kb/ESTADO.md, pruebas/limpiar-tinta.c): negro y
+           blanco la deja muy tenue; negro-blanco-negro-blanco, limpia. Cada pasada GC16 completa tarda ~0,9 s. */
         fbfd = open(argc > 2 ? argv[2] : "/dev/graphics/fb0", O_RDWR);
         if (fbfd < 0 || ioctl(fbfd, FBIOGET_VSCREENINFO, &vi) || ioctl(fbfd, FBIOGET_FSCREENINFO, &fi)) { perror("menu: fb"); return 1; }
         fbmem = mmap(0, fi.smem_len, PROT_READ | PROT_WRITE, MAP_SHARED, fbfd, 0);
         if (fbmem == MAP_FAILED) { perror("menu: mmap"); return 1; }
-        for (unsigned y = 0; y < vi.yres; y++)
-            for (unsigned x = 0; x < vi.xres; x++) pon(x, y, 255);
-        refresca(0, 0, vi.xres, vi.yres, WF_GC16, 1);
-        fprintf(stderr, "menu: pantalla en blanco (%ux%u, yoffset=%u)\n", vi.xres, vi.yres, vi.yoffset);
+        for (int i = 0; i < 4; i++) {   /* negro, blanco, negro, blanco */
+            uint8_t g = (i % 2) ? 255 : 0;
+            for (unsigned y = 0; y < vi.yres; y++)
+                for (unsigned x = 0; x < vi.xres; x++) pon(x, y, g);
+            refresca(0, 0, vi.xres, vi.yres, WF_GC16, 1);
+        }
+        fprintf(stderr, "menu: pantalla limpia (negro-blanco x2; %ux%u, yoffset=%u)\n", vi.xres, vi.yres, vi.yoffset);
         return 0;
     }
     int segundos = argc > 2 ? atoi(argv[2]) : 6;
