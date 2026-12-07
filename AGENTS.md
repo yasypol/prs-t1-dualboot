@@ -59,6 +59,8 @@ Common causes (details in the guide's troubleshooting table):
 - Ghosting/bad contrast: the card lacks the reader's Waveform block. Repeat step 5a.
 - KOReader hangs during the first minute after boot: hardware DVFS; `arrancar-prstux.sh` and
   `prstux/resume.sh`/`suspend.sh` keep it off. Do not remove that.
+- CPU stays at 800 MHz while idle after waking: `resume.sh` must set the `userspace` governor (Sony's own setting;
+  the hardware DVFS then picks 160/800 MHz). `conservative` plus turning the DVFS off and on leaves it at 800 MHz.
 
 ## Technical reference
 

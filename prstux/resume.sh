@@ -7,6 +7,10 @@ set -x
 # (12 arranques sin fallo con él apagado). Al despertar se apaga (CPU fija a 800 MHz) y se reactiva a los 60 s, salvo
 # que entretanto se haya vuelto a dormir o despertar (token en /tmp/dvfs-token; suspend.sh lo reactiva al dormir).
 DVFS=/sys/devices/platform/mxc_dvfs_core.0/enable
+# Gobernador: userspace, como lo deja Android de Sony (2026-12-07, kb/ESTADO.md): con él manda el DVFS por hardware
+# (160 MHz en reposo, 800 con trabajo). El "conservative" que ponía PRSTUX, junto con apagar y reactivar el DVFS,
+# dejaba la CPU clavada a 800 MHz en reposo (más consumo). Va antes de apagar el DVFS, igual que en el arranque.
+echo userspace >/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor
 echo 0 > $DVFS
 tok=$$-$(date +%s)
 echo $tok > /tmp/dvfs-token
@@ -14,9 +18,6 @@ echo $tok > /tmp/dvfs-token
 
 # wake all devices up
 echo on >/sys/power/state
-
-# go back to conservative governor
-echo conservative >/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor
 
 # wait for resume to complete
 cat /sys/power/wait_for_fb_wake
